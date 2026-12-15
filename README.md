@@ -4,6 +4,12 @@ A small Windows tool that checks why the **Oracle Smart View** add-in isn't load
 
 If the Smart View ribbon has disappeared, Excel keeps disabling the add-in, or a new laptop "just doesn't show Smart View," run this tool before opening a ticket.
 
+**Free for everyone who uses Smart View**, including:
+
+- **Oracle Fusion Cloud ERP** users (for example, General Ledger balances and Financial Reporting in Excel)
+- **Oracle EPM Cloud** users (Planning / EPBCS, FCCS, ARCS, Narrative Reporting, Essbase)
+- **On-premises Oracle EPM / Hyperion** users
+
 > **Disclaimer:** This is an independent community tool. It is **not** made, supported, or endorsed by Oracle. "Oracle" and "Smart View" are trademarks of Oracle Corporation.
 
 ---
@@ -16,7 +22,7 @@ If the Smart View ribbon has disappeared, Excel keeps disabling the add-in, or a
 | 2 | **Smart View Install & HsAddin.dll** | Finds the Smart View install folder using the registry, the add-in's COM registration, or the usual install paths, and confirms `HsAddin.dll` is there. | No. Reinstall Smart View if this fails. |
 | 3 | **COM Add-in Disabled Items Blocklist** | Excel's *Resiliency* lists (`DisabledItems` and `CrashingAddinList`) where Excel puts add-ins it has turned off. | Yes (see the note below) |
 | 4 | **COM Add-in LoadBehavior** | Whether `Hyperion.CommonAddin` is set to load when Excel starts (`LoadBehavior = 3`). | Yes, for the current user (HKCU). HKLM settings need an administrator. |
-| 5 | **Microsoft Edge WebView2 Runtime** | Whether WebView2 is installed. Smart View needs it for Oracle Cloud (EPM Cloud) single sign-on and web forms. | No. Install WebView2 from Microsoft. |
+| 5 | **Microsoft Edge WebView2 Runtime** | Whether WebView2 is installed. Smart View needs it for Oracle Cloud (Fusion Cloud ERP and EPM Cloud) single sign-on and web forms. | No. Install WebView2 from Microsoft. |
 | 6 | **Legacy Formula Add-in (HsTbar.xla)** | Whether the optional `HsTbar.xla` add-in is loaded. It's only needed for older workbooks that use legacy Smart View functions. | Yes. Adds it to Excel's startup add-ins. |
 
 Each row shows **PASS** (green), **WARN** (yellow) or **FAIL** (red), with details.
@@ -109,4 +115,4 @@ Feedback and suggestions are welcome. Please open an [issue](../../issues).
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved by the author.
+Released under the [MIT License](LICENSE). It's free to use, share and modify, including at work. The software is provided "as is," without warranty. Test fixes on your own machine first.
